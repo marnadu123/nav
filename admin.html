@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenCare Pharmacy • Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="./index.html" aria-label="Back to POS">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">GreenCare Pharmacy</span>
+            <span class="brand__sub">Admin Dashboard</span>
+          </span>
+        </a>
+        <nav class="topbar__actions">
+          <a class="link-pill" href="./index.html">POS</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container admin">
+      <section class="admin__grid">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2>Quick Stats</h2>
+              <p class="muted">Snapshot from saved sales history.</p>
+            </div>
+            <button id="resetDemoBtn" class="btn btn--ghost" type="button">Reset Demo Data</button>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="muted">Today</div>
+              <div class="kpi__value mono" id="kpiToday">₹0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="muted">This Month</div>
+              <div class="kpi__value mono" id="kpiMonth">₹0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="muted">Total Revenue</div>
+              <div class="kpi__value mono" id="kpiTotal">₹0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="muted">Low Stock Items</div>
+              <div class="kpi__value mono" id="kpiLowStock">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2>Sales Reports</h2>
+              <p class="muted">Top-selling medicines and trends.</p>
+            </div>
+            <div class="row">
+              <button id="exportSalesBtn" class="btn" type="button">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="charts">
+            <div class="chart">
+              <div class="chart__title">Top Selling Medicines</div>
+              <canvas id="topSellersChart" height="140"></canvas>
+            </div>
+            <div class="chart">
+              <div class="chart__title">Daily Sales (Last 14 Days)</div>
+              <canvas id="dailySalesChart" height="140"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2>Inventory Alerts</h2>
+              <p class="muted">Low stock and upcoming expiries.</p>
+            </div>
+          </div>
+
+          <div class="alerts">
+            <div>
+              <div class="alerts__title">Low Stock</div>
+              <div id="lowStockList" class="list"></div>
+            </div>
+            <div>
+              <div class="alerts__title">Expiry Tracking (Next 60 Days)</div>
+              <div id="expiryList" class="list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2>Medicine Management</h2>
+              <p class="muted">Add, edit, delete medicines and update stock.</p>
+            </div>
+          </div>
+
+          <form id="medicineForm" class="form" autocomplete="off">
+            <input type="hidden" id="medicineId" />
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="medName">Medicine Name</label>
+                <input id="medName" class="input" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="medCategory">Category</label>
+                <select id="medCategory" class="select" required>
+                  <option value="Tablet">Tablet</option>
+                  <option value="Syrup">Syrup</option>
+                  <option value="Injection">Injection</option>
+                  <option value="Vitamin">Vitamin</option>
+                  <option value="Antacid">Antacid</option>
+                  <option value="Powder">Powder</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="medPrice">Price (₹)</label>
+                <input id="medPrice" class="input" type="number" min="0" step="0.01" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="medStock">Stock Qty</label>
+                <input id="medStock" class="input" type="number" min="0" step="1" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="medExpiry">Expiry Date</label>
+                <input id="medExpiry" class="input" type="date" />
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="medBarcode">Barcode</label>
+                <input id="medBarcode" class="input" placeholder="Optional (numbers/letters)" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="medImage">Medicine Image</label>
+                <input id="medImage" class="input" type="file" accept="image/*" />
+                <div class="muted small">Tip: upload a photo; it’s saved to local storage.</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <button id="saveMedicineBtn" class="btn btn--primary" type="submit">Save Medicine</button>
+              <button id="cancelEditBtn" class="btn" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="tableTools">
+            <div class="field">
+              <label class="field__label" for="adminSearch">Search</label>
+              <input id="adminSearch" class="input" placeholder="Search medicines..." />
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th class="right">Price</th>
+                  <th class="right">Stock</th>
+                  <th>Expiry</th>
+                  <th>Barcode</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span class="muted">Admin Dashboard • Demo uses LocalStorage</span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>
+

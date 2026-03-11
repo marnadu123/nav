@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenCare Pharmacy • POS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/print.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="./index.html" aria-label="GreenCare Pharmacy home">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">GreenCare Pharmacy</span>
+            <span class="brand__sub">POS • Billing • Inventory</span>
+          </span>
+        </a>
+
+        <nav class="topbar__actions">
+          <a class="link-pill" href="./admin.html">Admin Panel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="catalog">
+        <div class="catalog__head">
+          <div class="catalog__title">
+            <h1>Medicines</h1>
+            <p class="muted">Search, filter, and add items to the cart.</p>
+          </div>
+
+          <div class="catalog__controls">
+            <div class="field">
+              <label class="field__label" for="searchInput">Search</label>
+              <input
+                id="searchInput"
+                class="input"
+                type="search"
+                placeholder="Search medicines (e.g., Paracetamol, Dolo)"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="categorySelect">Category</label>
+              <select id="categorySelect" class="select">
+                <option value="all">All</option>
+              </select>
+            </div>
+
+            <div class="field field--barcode">
+              <label class="field__label" for="barcodeInput">Barcode Scan</label>
+              <input
+                id="barcodeInput"
+                class="input"
+                type="text"
+                placeholder="Scan / type code and press Enter"
+                inputmode="numeric"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="medicineGrid" class="grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="cart" aria-label="Cart and Billing">
+        <div class="card card--sticky">
+          <div class="card__head">
+            <div>
+              <h2>Cart</h2>
+              <p class="muted" id="cartMeta">0 items</p>
+            </div>
+            <button id="clearCartBtn" class="btn btn--ghost" type="button">Clear</button>
+          </div>
+
+          <div id="cartItems" class="cart__items" aria-live="polite"></div>
+
+          <div class="divider"></div>
+
+          <div class="totals">
+            <div class="totals__row">
+              <span class="muted">Subtotal</span>
+              <span id="subtotalText" class="mono">₹0.00</span>
+            </div>
+            <div class="totals__row">
+              <span class="muted">Tax (GST)</span>
+              <span id="taxText" class="mono">₹0.00</span>
+            </div>
+            <div class="totals__row totals__row--grand">
+              <span>Total</span>
+              <span id="totalText" class="mono">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <section class="payment" aria-label="Payment options">
+            <h3>Payment</h3>
+            <div class="segmented" role="tablist" aria-label="Payment method">
+              <button
+                id="payCashTab"
+                class="segmented__btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                Cash Payment
+              </button>
+              <button
+                id="payUpiTab"
+                class="segmented__btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                Pay by UPI
+              </button>
+            </div>
+
+            <div id="cashPane" class="payment__pane">
+              <div class="field">
+                <label class="field__label" for="cashReceivedInput">Cash received</label>
+                <input
+                  id="cashReceivedInput"
+                  class="input"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Enter amount received"
+                />
+              </div>
+              <div class="totals__row">
+                <span class="muted">Balance</span>
+                <span id="cashBalanceText" class="mono">₹0.00</span>
+              </div>
+            </div>
+
+            <div id="upiPane" class="payment__pane is-hidden" aria-label="UPI QR">
+              <div class="qr">
+                <div class="qr__info">
+                  <div class="qr__badge">Scan & Pay</div>
+                  <div class="qr__text">
+                    <div class="qr__title">UPI QR Code</div>
+                    <div class="muted">
+                      Amount auto-updates from the cart total.
+                    </div>
+                  </div>
+                </div>
+                <div class="qr__code">
+                  <div id="upiQr" class="qr__box" aria-label="UPI QR code image"></div>
+                  <div class="qr__meta">
+                    <div class="muted">UPI ID</div>
+                    <div class="mono" id="upiIdText">greencare@upi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="completePaymentBtn" class="btn btn--primary btn--full" type="button">
+              Complete Payment
+            </button>
+          </section>
+
+          <div class="divider"></div>
+
+          <section class="bill" aria-label="Bill actions">
+            <h3>Bill</h3>
+            <div class="bill__meta">
+              <div>
+                <div class="muted">Bill No.</div>
+                <div class="mono" id="billNoText">—</div>
+              </div>
+              <div>
+                <div class="muted">Date & Time</div>
+                <div class="mono" id="billDateText">—</div>
+              </div>
+            </div>
+
+            <div class="bill__actions">
+              <button id="printBillBtn" class="btn" type="button">Print Bill</button>
+              <button id="downloadPdfBtn" class="btn" type="button">Download PDF</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Hidden printable invoice -->
+    <section id="invoiceRoot" class="invoice is-hidden" aria-hidden="true"></section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span class="muted">Demo Pharmacy POS • Data saved in your browser</span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/invoice.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
+
